@@ -1,0 +1,46 @@
+name: Publicar ficha no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Descompactar e validar arquivos do site
+        run: |
+          mkdir -p dist
+          gzip -dc source/index.html.gz > dist/index.html
+          gzip -dc source/style.css.gz > dist/style.css
+          gzip -dc source/app.js.gz > dist/app.js
+          touch dist/.nojekyll
+          test -s dist/index.html
+          test -s dist/style.css
+          test -s dist/app.js
+      - name: Preparar artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
