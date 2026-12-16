@@ -44,15 +44,17 @@ jobs:
           old = '<link rel="stylesheet" href="./style.css">'
           new = old + '\n  <link rel="stylesheet" href="./theme.css">'
           if old not in html:
-              raise SystemExit("A folha de estilos original não foi encontrada no index.html.")
+              raise SystemExit("A folha de estilos-base não foi encontrada.")
           page.write_text(html.replace(old, new, 1))
           PY
           test -s dist/index.html
           test -s dist/style.css
           test -s dist/theme.css
           test -s dist/app.js
+          ! grep -q '<header class="topbar"' dist/index.html
+          grep -q 'class="workspace"' dist/index.html
           grep -q 'theme.css' dist/index.html
-          echo "Arquivos na raiz do artefato:"
+          echo "Artefato validado:"
           find dist -maxdepth 1 -type f -printf '%f (%s bytes)\n' | sort
       - name: Preparar artefato do Pages
         uses: actions/upload-pages-artifact@v3

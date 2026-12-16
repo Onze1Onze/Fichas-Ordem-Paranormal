@@ -1,41 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Arquivo de Agentes — ficha interativa de Ordem Paranormal RPG.">
-  <title>Arquivo de Agentes | Ordem Paranormal</title>
+  <meta name="description" content="Ficha digital interativa de Ordem Paranormal RPG.">
+  <title>Arquivo de Agentes — Ordem Paranormal</title>
 </head>
 <body>
-  <main id="boot" style="min-height:100vh;background:#090909;color:#e7e4dc;display:grid;place-items:center;font:13px system-ui;padding:24px;text-align:center">
-    <div><p style="letter-spacing:.2em;font:10px monospace;color:#b49a5d">ARQUIVO RESTRITO · ORDEM PARANORMAL</p><h1 style="font-family:Georgia,serif;font-weight:400">Inicializando arquivo de agentes</h1><p style="color:#a3a19a">Carregando sistema local…</p></div>
+  <main id="boot" style="min-height:100vh;background:#080809;color:#ecebe6;display:grid;place-items:center;padding:24px;text-align:center;font:13px Arial,sans-serif">
+    <div><p style="color:#ad965b;font:10px Georgia,serif;letter-spacing:.18em">ORDEM PARANORMAL · ARQUIVO DE AGENTES</p><h1 style="font:24px Georgia,serif">Abrindo ficha digital</h1><p style="color:#92918c">Carregando os registros locais…</p></div>
   </main>
   <script type="module">
     const boot = document.querySelector("#boot");
     async function decompress(path) {
       const response = await fetch(new URL(path, document.baseURI), { cache: "no-store" });
-      if (!response.ok) throw new Error("Não foi possível carregar " + path + " (" + response.status + ").");
-      if (!("DecompressionStream" in window)) throw new Error("Este navegador não oferece suporte à descompactação necessária. Atualize o Chrome ou abra a versão publicada pelo GitHub Actions.");
+      if (!response.ok) throw new Error("Falha ao carregar " + path + " (" + response.status + ").");
+      if (!("DecompressionStream" in window)) throw new Error("Atualize o navegador para abrir os arquivos compactados desta versão.");
       return new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).text();
     }
     try {
-      const css = await decompress("./source/style.css.gz");
+      const [markup, baseCss, themeCss, app] = await Promise.all([
+        decompress("./source/index.html.gz"),
+        decompress("./source/style.css.gz"),
+        fetch("./theme.css", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("Falha ao carregar theme.css (" + r.status + ")."); return r.text(); }),
+        decompress("./source/app.js.gz")
+      ]);
+      const parsed = new DOMParser().parseFromString(markup, "text/html");
+      document.title = parsed.title || document.title;
       const style = document.createElement("style");
-      style.textContent = css;
+      style.textContent = baseCss + "\n" + themeCss;
       document.head.append(style);
-      const themeResponse = await fetch("./theme.css", { cache: "no-store" });
-      if (!themeResponse.ok) throw new Error("Não foi possível carregar a nova identidade visual (" + themeResponse.status + ").");
-      const themeStyle = document.createElement("style");
-      themeStyle.textContent = await themeResponse.text();
-      document.head.append(themeStyle);
-      const js = await decompress("./source/app.js.gz");
-      const moduleUrl = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+      document.body.innerHTML = parsed.body.innerHTML;
+      const moduleUrl = URL.createObjectURL(new Blob([app], { type: "text/javascript" }));
       try { await import(moduleUrl); }
       finally { URL.revokeObjectURL(moduleUrl); }
     } catch (error) {
-      boot.innerHTML = '<div><p style="letter-spacing:.2em;font:10px monospace;color:#b49a5d">FALHA DE INICIALIZAÇÃO</p><h1 style="font-family:Georgia,serif;font-weight:400">O arquivo não pôde ser aberto</h1><p style="max-width:640px;line-height:1.7;color:#a3a19a"></p><p><a href="./" style="color:#b49a5d">Tentar novamente</a></p></div>';
-      boot.querySelector("p:nth-of-type(2)").textContent = error instanceof Error ? error.message : String(error);
+      boot.innerHTML = '<div><p style="color:#ad965b;font:10px Georgia,serif;letter-spacing:.16em">FALHA DE INICIALIZAÇÃO</p><h1 style="font:24px Georgia,serif">A ficha não pôde ser carregada</h1><p style="max-width:600px;color:#aaa"></p><a href="./" style="color:#ad965b">Tentar novamente</a></div>';
+      boot.querySelector("p").textContent = error instanceof Error ? error.message : String(error);
       console.error(error);
     }
   </script>

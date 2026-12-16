@@ -1,63 +1,63 @@
-# Arquivo de Agentes — Ordem Paranormal RPG
+# Ficha digital — Ordem Paranormal RPG
 
-Ficha digital interativa, em português, publicada pelo GitHub Pages.
+Aplicação estática para criação e gerenciamento de fichas, publicada pelo GitHub Pages.
 
 **Site:** https://onze1onze.github.io/Fichas-Ordem-Paranormal/  
 **Repositório:** https://github.com/Onze1Onze/Fichas-Ordem-Paranormal
 
-## Identidade visual
+## Estrutura visual
 
-A camada theme.css foi criada como um design system editorial-operacional, com superfícies sólidas, divisórias precisas, tipografia funcional, números tabulares e ornamentos vetoriais discretos. Ela substitui a aparência genérica de dashboard sem alterar os módulos ou a lógica do personagem. O workflow aplica a folha adicional após o CSS atual. O index.html da raiz carrega a mesma folha como fallback para a publicação pela branch.
+A interface segue a composição da referência em três colunas, sem cabeçalho global:
 
-## Recursos preservados
+1. **Esquerda:** identificação, retrato, recursos da ficha, diagrama geométrico dos cinco atributos e status.
+2. **Centro:** modificador de testes no topo, filtros e busca, perícias em lista vertical independente e histórico de rolagens.
+3. **Direita:** abas internas de Combate, Habilidades, Rituais e Inventário; condições permanecem acessíveis pela aba secundária Efeitos.
 
-- Interface em três regiões: identidade/atributos/status, perícias/testes e módulos operacionais.
-- Layout responsivo com navegação compacta.
-- Múltiplas fichas locais: criar, selecionar, duplicar e excluir.
-- Retrato do agente com processamento local.
-- Campos editáveis de identificação, classe, origem, trilha, afinidade, NEX, equipe e resistência.
-- Diagrama interativo dos cinco atributos.
-- Recursos PV, PE e SAN com valores atuais, máximos e temporários.
-- Defesa calculada como 10 + AGI + Equipamento + Outros + modificadores ativos de Defesa.
-- Perícias pesquisáveis, filtro de treinadas, treinamento e rolagens.
-- Modificadores individuais e globais.
+Os controles de múltiplas fichas, importação, exportação e salvamento foram movidos para uma barra compacta dentro da coluna de identificação. A navegação de celular continua disponível somente em telas estreitas.
+
+## Tipografia
+
+O inventário completo do repositório não contém arquivos `.woff`, `.woff2`, `.ttf` ou `.otf`, nem um diretório de fontes. Por isso, a interface não declara usar a fonte oficial. A folha `theme.css` define tokens separados para títulos, texto e números com alternativas locais. Quando os arquivos oficiais licenciados estiverem disponíveis, basta registrá-los via `@font-face` e apontar os tokens `--op-display`, `--op-body` e `--op-data` para as famílias correspondentes.
+
+## Funcionalidades mantidas
+
+- Criar, selecionar, duplicar e excluir fichas locais.
+- Retrato, identificação, classe, origem, trilha, NEX, afinidade e equipe.
+- Atributos interativos e recursos PV/PE/SAN.
+- Defesa, deslocamento, resistências e imunidades.
+- Modificadores globais e individuais.
+- Perícias, pesquisa, filtros e rolagens.
 - Histórico de rolagens.
-- Combate: armas personalizadas, ataques, dano, iniciativa e ações rápidas.
-- Habilidades e poderes personalizados.
-- Biblioteca pessoal de rituais.
-- Inventário com categorias, quantidades, espaços e equipamento.
-- Condições e modificadores temporários.
-- Salvamento automático no armazenamento local.
-- Importação/exportação JSON e impressão/PDF.
+- Combate, armas, ataques, dano e iniciativa.
+- Habilidades e poderes.
+- Rituais e custos configuráveis.
+- Inventário, quantidade e equipamento.
+- Condições e efeitos.
+- Salvamento automático, importação/exportação JSON e impressão/PDF.
 
-## Motor de regras e lacunas conhecidas
+## Mecânica e limitações
 
-O núcleo implementa os testes d20 conforme atributo, seleção do melhor resultado e atributo 0 (2d20, mantendo o menor). Treinamento e modificadores somam bônus numéricos, separados dos dados adicionais. A Defesa segue a estrutura descrita acima.
+O JavaScript original da ficha foi mantido. Esta alteração reorganiza a estrutura HTML e refaz apenas a camada visual. Não é uma revisão mecânica.
 
-A ficha não é uma transcrição integral do livro. Os máximos de PV/PE/SAN, progressão por classe/trilha, requisitos de habilidades/rituais, catálogos oficiais e capacidade oficial de carga não são automaticamente calculados nesta versão. Esses valores são configuráveis para evitar regras presumidas. A validação de atributos de criação usa os limites de distribuição configurados no projeto.
+O núcleo existente implementa testes d20 conforme atributo, seleção do melhor resultado e atributo 0 (2d20, mantendo o menor). Treinamento e modificadores são somados como bônus numéricos, separados de dados bônus. A Defesa usa 10 + AGI + equipamento + outros + modificadores ativos.
+
+Os máximos de PV/PE/SAN, progressão por classe/trilha, requisitos completos de habilidades e rituais, catálogos oficiais e capacidade oficial de carga continuam configuráveis e não foram automatizados sem conferência integral na edição 1.3.
 
 ## Dados e privacidade
 
-As fichas são armazenadas no localStorage do navegador e dispositivo atual. Não há servidor de personagens nem sincronização entre dispositivos. Exporte os JSONs para manter backups.
+As fichas ficam no `localStorage` do navegador e dispositivo atual. Não existe servidor de personagens ou sincronização entre dispositivos. Exporte JSONs para manter cópias de segurança.
 
 ## Publicação
 
-O workflow .github/workflows/pages.yml descompacta os arquivos-fonte, adiciona theme.css depois da folha original, valida a existência do artefato e publica dist/ no GitHub Pages a cada push para main.
+O workflow `.github/workflows/pages.yml` descompacta os arquivos-fonte, aplica `theme.css` após o CSS original, valida a existência dos arquivos e publica `dist/` no GitHub Pages a cada push para `main`.
 
-A raiz do repositório também contém um index.html alternativo para publicação via main / (root). Prefira Settings → Pages → Build and deployment → GitHub Actions.
+A raiz do repositório contém um carregador alternativo compatível com a publicação `main / (root)`; ele carrega a mesma ficha, CSS, JavaScript e tema a partir de `source/`.
 
-## Desenvolvimento
+## Estrutura de arquivos
 
-Os arquivos-base da aplicação ficam compactados em source/. A camada visual fica em theme.css (texto puro) para facilitar revisão e manutenção. Para restaurar os arquivos localmente:
-
-    mkdir -p public
-    gzip -dc source/index.html.gz > public/index.html
-    gzip -dc source/style.css.gz > public/style.css
-    gzip -dc source/app.js.gz > public/app.js
-    cp theme.css public/theme.css
-
-Sirva a pasta public por um servidor HTTP local. O HTML usa caminhos relativos, portanto continua compatível com o subdiretório do GitHub Pages.
-
-## Referência mecânica
-
-Livro de Regras de Ordem Paranormal RPG, versão 1.3, como referência prioritária para expansões futuras do motor. Quando uma fonte não sustentar uma regra ou cálculo, mantenha o campo configurável e sinalize a pendência.
+- `source/index.html.gz`: estrutura da ficha, sem cabeçalho global.
+- `source/style.css.gz`: folha de estilos-base preservada.
+- `source/app.js.gz`: lógica original e funcionalidades da ficha.
+- `theme.css`: novo sistema visual baseado na composição da referência.
+- `index.html`: carregador para publicação pela raiz da branch.
+- `.github/workflows/pages.yml`: compilação e deploy do GitHub Pages.
