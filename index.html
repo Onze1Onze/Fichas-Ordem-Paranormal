@@ -21,7 +21,7 @@
     }
     try {
       const [markup, baseCss, themeCss, app] = await Promise.all([
-        decompress("./source/index.html.gz"),
+        fetch("./source/index.html", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("Falha ao carregar a estrutura da ficha (" + r.status + ")."); return r.text(); }),
         decompress("./source/style.css.gz"),
         fetch("./theme.css", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("Falha ao carregar theme.css (" + r.status + ")."); return r.text(); }),
         decompress("./source/app.js.gz")

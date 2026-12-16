@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Ficha digital interativa de Ordem Paranormal RPG.">
+  <title>Arquivo de Agentes — Ordem Paranormal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c4a45d' d='M32 3 60 53H4z'/%3E%3Ccircle cx='32' cy='31' r='9' fill='%23090909'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Seções da ficha">
+    <button type="button" data-mobile="agent" class="is-active">Agente</button>
+    <button type="button" data-mobile="skills">Perícias</button>
+    <button type="button" data-mobile="modules">Módulos</button>
+  </nav>
+
+  <main class="workspace" id="inicio">
+    <aside class="pane identity-pane" data-pane="agent" aria-label="Identidade e status do agente">
+      <div class="identity-top">
+        <label class="portrait" for="avatar-input" title="Alterar retrato">
+          <img id="avatar-preview" alt="Retrato do agente" hidden>
+          <span id="portrait-placeholder" class="portrait-placeholder"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 7 69 59H11L40 7Z"/><circle cx="40" cy="34" r="10"/><path d="M40 44v19M24 55l16-10 16 10"/></svg><small>INSERIR RETRATO</small></span>
+          <input id="avatar-input" type="file" accept="image/*" hidden>
+        </label>
+        <div class="identity-name">
+          <label class="field-label" for="character-name">NOME DO AGENTE</label>
+          <input id="character-name" class="name-input" value="Novo Agente" maxlength="80" autocomplete="off">
+          <label class="field-label" for="player-name">JOGADOR</label>
+          <input id="player-name" class="line-input" placeholder="Nome do jogador" maxlength="80">
+          <div class="identity-meta">
+            <label>CLASSE<select id="class-select"><option value="">Selecionar</option><option>Combatente</option><option>Especialista</option><option>Ocultista</option></select></label>
+            <label>NEX<input id="nex-input" type="number" min="0" max="99" value="0"></label>
+          </div>
+        </div>
+      </div>
+      <div class="identity-details">
+        <label>ORIGEM<input id="origin-input" placeholder="Origem do agente"></label>
+        <label>TRILHA<input id="path-input" placeholder="Trilha"></label>
+        <label>AFINIDADE<select id="affinity-select"><option value="">Nenhuma</option><option>Conhecimento</option><option>Energia</option><option>Morte</option><option>Sangue</option><option>Medo</option></select></label>
+        <label>ORGANIZAÇÃO / EQUIPE<input id="team-input" placeholder="Identificação opcional"></label>
+      </div>
+      <div class="identity-utility">
+        <div class="roster-controls">
+          <select id="character-select" aria-label="Selecionar ficha"></select>
+          <button id="duplicate-character" type="button" title="Duplicar ficha" aria-label="Duplicar ficha">⧉</button>
+          <button id="delete-character" type="button" title="Excluir ficha" aria-label="Excluir ficha">×</button>
+        </div>
+        <div class="top-actions">
+          <span class="save-state" id="save-state"><i></i> SALVO LOCALMENTE</span>
+          <button class="button button-quiet" id="import-button" type="button">IMPORTAR</button>
+          <button class="button button-quiet" id="export-button" type="button">EXPORTAR JSON</button>
+          <button class="button button-primary" id="new-character" type="button">＋ NOVO AGENTE</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="section-heading"><span>ATRIBUTOS</span><small>VALORES DO AGENTE</small></div>
+      <div class="attribute-diagram" aria-label="Diagrama interativo dos cinco atributos">
+        <svg class="attribute-lines" viewBox="0 0 300 244" aria-hidden="true"><path d="M150 23 260 100 220 222 80 222 40 100Z"/><path d="M150 23 220 222M150 23 80 222M40 100 260 100M40 100 220 222M260 100 80 222"/><circle cx="150" cy="122" r="52"/><circle cx="150" cy="122" r="43"/><path d="M150 79v86M107 122h86M120 92l60 60M180 92l-60 60"/></svg>
+        <div class="attribute-core"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 19 12 30 16 19 20 16 30 13 20 2 16 13 12Z"/><circle cx="16" cy="16" r="4"/></svg></span><small>ATRIBUTOS</small></div>
+        <div class="attribute-node node-agi" data-attribute="AGI"><small>AGI</small><strong id="attr-AGI">1</strong><span><button data-attr="AGI" data-delta="-1" aria-label="Diminuir Agilidade">−</button><button data-attr="AGI" data-delta="1" aria-label="Aumentar Agilidade">＋</button></span></div>
+        <div class="attribute-node node-int" data-attribute="INT"><small>INT</small><strong id="attr-INT">1</strong><span><button data-attr="INT" data-delta="-1" aria-label="Diminuir Intelecto">−</button><button data-attr="INT" data-delta="1" aria-label="Aumentar Intelecto">＋</button></span></div>
+        <div class="attribute-node node-vig" data-attribute="VIG"><small>VIG</small><strong id="attr-VIG">1</strong><span><button data-attr="VIG" data-delta="-1" aria-label="Diminuir Vigor">−</button><button data-attr="VIG" data-delta="1" aria-label="Aumentar Vigor">＋</button></span></div>
+        <div class="attribute-node node-pre" data-attribute="PRE"><small>PRE</small><strong id="attr-PRE">1</strong><span><button data-attr="PRE" data-delta="-1" aria-label="Diminuir Presença">−</button><button data-attr="PRE" data-delta="1" aria-label="Aumentar Presença">＋</button></span></div>
+        <div class="attribute-node node-for" data-attribute="FOR"><small>FOR</small><strong id="attr-FOR">1</strong><span><button data-attr="FOR" data-delta="-1" aria-label="Diminuir Força">−</button><button data-attr="FOR" data-delta="1" aria-label="Aumentar Força">＋</button></span></div>
+      </div>
+      <div class="attribute-help">Selecione <b>＋</b> ou <b>−</b> para ajustar. Os atributos definem a quantidade de dados nos testes.</div>
+
+      <div class="section-heading"><span>RECURSOS</span><small>ATUAL / MÁXIMO / TEMP.</small></div>
+      <div id="resources" class="resources"></div>
+      <div class="status-grid">
+        <label>DEFESA CALCULADA<strong id="defense-total">11</strong></label>
+        <label>EQUIP. DEFESA<input id="defense-equipment" type="number" value="0"></label>
+        <label>OUTROS DEFESA<input id="defense-input" type="number" value="0"></label>
+        <label>DESLOCAMENTO<input id="movement-input" value="" placeholder="Ex.: 9m"></label>
+      </div>
+      <label class="wide-field">RESISTÊNCIAS / IMUNIDADES<textarea id="resistances-input" rows="2" placeholder="Registre resistências, imunidades e observações..."></textarea></label>
+      <div class="identity-footer"><button id="print-button" class="text-button" type="button">IMPRIMIR / PDF ↗</button></div>
+    </aside>
+
+    <section class="pane skills-pane" data-pane="skills" aria-label="Perícias e testes">
+      <section class="modifier-box">
+        <div class="modifier-title"><strong>MODIFICADOR DE TESTES</strong><span class="modifier-caption">GERAL</span></div>
+        <div class="modifier-controls">
+          <label>DADOS BÔNUS<input id="global-dice" type="number" value="0" min="-10" max="10"></label>
+          <label>VALOR BÔNUS<input id="global-bonus" type="number" value="0" min="-99" max="99"></label>
+          <label class="modifier-name">NOME DO MODIFICADOR<input id="global-name" placeholder="Ex.: Ajuda de um aliado"></label>
+          <button id="add-global-mod" class="button button-small" type="button">＋ ADICIONAR</button>
+        </div>
+        <div id="global-mod-list" class="global-mod-list"></div>
+      </section>
+      <div class="skill-toolbar">
+        <div class="skill-filters" role="group" aria-label="Filtrar perícias">
+          <button class="is-active" data-skill-filter="all" type="button">TODAS AS PERÍCIAS</button>
+          <button data-skill-filter="trained" type="button">APENAS TREINADAS</button>
+        </div>
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="skill-search" type="search" placeholder="Busque Perícias" autocomplete="off"></div>
+      </div>
+      <div class="skill-table-head"><span>PERÍCIA</span><span>TREINO</span><span>ATRIB.</span><span>EXTRA</span><span>TOTAL</span><span id="skill-count">28 PERÍCIAS</span></div>
+      <div id="skill-list" class="skill-list"></div>
+      <div id="skill-empty" class="empty-state" hidden>Nenhuma perícia corresponde à busca.</div>
+      <div class="roll-history-wrap">
+        <div class="section-heading"><span>HISTÓRICO DE ROLAGENS</span><button id="clear-history" class="text-button" type="button">LIMPAR</button></div>
+        <div id="roll-history" class="roll-history"><p class="muted-copy">As rolagens realizadas aparecerão aqui.</p></div>
+      </div>
+    </section>
+
+    <section class="pane modules-pane" data-pane="modules" aria-label="Módulos da ficha">
+      <div class="module-tabs" role="tablist" aria-label="Módulos">
+        <button type="button" role="tab" data-module="combat" class="is-active" aria-selected="true">COMBATE</button>
+        <button type="button" role="tab" data-module="abilities" aria-selected="false">HABILIDADES</button>
+        <button type="button" role="tab" data-module="rituals" aria-selected="false">RITUAIS</button>
+        <button type="button" role="tab" data-module="inventory" aria-selected="false">INVENTÁRIO</button>
+        <button type="button" role="tab" data-module="conditions" aria-selected="false" class="module-tab-secondary" title="Condições e efeitos">EFEITOS</button>
+      </div>
+      <div id="module-content" class="module-content"></div>
+    </section>
+  </main>
+
+  <dialog id="editor-dialog" class="editor-dialog">
+    <form id="editor-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">ARQUIVO DE AGENTES</span><h2 id="dialog-title">Editar registro</h2></div><button class="icon-button" type="button" id="dialog-close" aria-label="Fechar">×</button></div>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <div id="dialog-existing" class="dialog-existing"></div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="dialog-cancel">CANCELAR</button><button type="submit" class="button button-primary">SALVAR REGISTRO</button></div>
+    </form>
+  </dialog>
+  <dialog id="character-dialog" class="editor-dialog">
+    <form id="character-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">NOVO REGISTRO</span><h2>Criar agente</h2></div><button class="icon-button" type="button" id="character-close" aria-label="Fechar">×</button></div>
+      <div class="dialog-fields">
+        <label>NOME DO AGENTE<input name="name" required maxlength="80" placeholder="Nome do personagem"></label>
+        <label>JOGADOR<input name="player" maxlength="80" placeholder="Nome do jogador"></label>
+        <label>CLASSE<select name="class"><option value="">Selecionar</option><option>Combatente</option><option>Especialista</option><option>Ocultista</option></select></label>
+        <label>NEX (%)<input name="nex" type="number" min="0" max="99" value="5"></label>
+        <label>ORIGEM (OPCIONAL)<input name="origin" placeholder="Origem do agente"></label>
+        <label>TRILHA (OPCIONAL)<input name="path" placeholder="Trilha do agente"></label>
+      </div>
+      <div class="creation-attributes">
+        <div class="dialog-existing-title">DISTRIBUIÇÃO INICIAL DE ATRIBUTOS</div>
+        <p>Comece com 1 em cada atributo e distribua 4 pontos. Máximo 3 por atributo; reduzir um atributo para 0 concede 1 ponto adicional.</p>
+        <div class="creation-attribute-grid">
+          <label>FOR<input name="FOR" type="number" min="0" max="3" value="1"></label>
+          <label>AGI<input name="AGI" type="number" min="0" max="3" value="1"></label>
+          <label>INT<input name="INT" type="number" min="0" max="3" value="1"></label>
+          <label>PRE<input name="PRE" type="number" min="0" max="3" value="1"></label>
+          <label>VIG<input name="VIG" type="number" min="0" max="3" value="1"></label>
+        </div>
+        <div id="attribute-budget" class="attribute-budget">PONTOS DISTRIBUÍDOS: 0 / 4</div>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="character-cancel">CANCELAR</button><button type="submit" class="button button-primary">CRIAR FICHA</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

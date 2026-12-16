@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          gzip -dc source/index.html.gz > dist/index.html
+          cp source/index.html dist/index.html
           gzip -dc source/style.css.gz > dist/style.css
           gzip -dc source/app.js.gz > dist/app.js
           cp theme.css dist/theme.css
@@ -53,6 +53,7 @@ jobs:
           test -s dist/app.js
           ! grep -q '<header class="topbar"' dist/index.html
           grep -q 'class="workspace"' dist/index.html
+          grep -q 'class="identity-utility"' dist/index.html
           grep -q 'theme.css' dist/index.html
           echo "Artefato validado:"
           find dist -maxdepth 1 -type f -printf '%f (%s bytes)\n' | sort
