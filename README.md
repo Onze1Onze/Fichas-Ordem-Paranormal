@@ -52,7 +52,7 @@ A criação de personagem valida atributos iniciais entre 0 e 3, com soma 9, ou 
 
 ## Publicação
 
-O workflow `.github/workflows/pages.yml` descompacta os arquivos-fonte da pasta `source/` e publica o site no GitHub Pages a cada push para `main`.
+O workflow `.github/workflows/pages.yml` descompacta os arquivos-fonte da pasta `source/` e publica o site no GitHub Pages a cada push para `main`. Também existe um `index.html` na raiz como fallback para a configuração alternativa `Deploy from a branch → main → /(root)`: nesse modo, ele descompacta os arquivos da pasta `source/` no navegador. Prefira `GitHub Actions` como origem em `Settings → Pages`; o fallback evita a página 404 caso o repositório esteja configurado para publicar a raiz da branch.
 
 A primeira execução tenta ativar o Pages com o provedor GitHub Actions. Caso seja necessária configuração manual:
 

@@ -25,10 +25,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
+          # Keep this workflow as the Pages publishing source.
         with:
           enablement: true
       - name: Descompactar e validar arquivos do site
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p dist
           gzip -dc source/index.html.gz > dist/index.html
           gzip -dc source/style.css.gz > dist/style.css
@@ -37,6 +40,9 @@ jobs:
           test -s dist/index.html
           test -s dist/style.css
           test -s dist/app.js
+          grep -Eiq '<!doctype html|<html' dist/index.html
+          echo "Arquivos no nível raiz do artefato:"
+          find dist -maxdepth 1 -type f -printf '%f (%s bytes)\n' | sort
       - name: Preparar artefato do Pages
         uses: actions/upload-pages-artifact@v3
         with:
